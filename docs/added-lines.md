@@ -17,7 +17,13 @@ The journey carries every printed word of the book (checked by `tools/copycheck.
 | footer 07 | Chapter 07 · Auction fundamentals | Chapter footer label (navigation). |
 | footer 08 | Chapter 08 · How to buy at auction | Chapter footer label (navigation). |
 | footer 09 | Chapter 09 · Dealing with agents, vendors, auctioneers | Chapter footer label (navigation). |
+| footer 10 | Chapter 10 · Tools and tips for auction buyers | Chapter footer label (navigation). |
+| footer 11 | Chapter 11 · Buyer myth busters | Chapter footer label (navigation). |
+| footer 12 | Chapter 12 · Buyer power moves | Chapter footer label (navigation). |
+| footer 13 | Chapter 13 · Types of auctions | Chapter footer label (navigation). |
 
-The numerals on the ten-stop process rail and the six move buttons repeat the printed step numbers; the rail and the readiness bar are decoration (aria-hidden). The move buttons are named "Move 1" to "Move 6" for screen readers.
+The numerals on the ten-stop process rail and the six move buttons repeat the printed step numbers; the rails and bars are decoration (aria-hidden). The move buttons are named "Move 1" to "Move 6" for screen readers, and the six auction-type icon buttons are named with the printed type names.
+
+The Auction-day checklist can be ticked. The count in the ring is decoration. Nothing is stored or sent, and a reload clears it.
 
 The pulse line and its BPM readout are decoration (aria-hidden) and are labelled "BPM, illustrative". The BPM figures are an interpretation of the book's emotional arc, not a medical claim.

@@ -21,6 +21,7 @@ async def main():
         for w in WS:
             h=HS[w]; pg=await b.new_page(viewport=dict(width=w,height=h)); await pg.goto(URL); await pg.wait_for_timeout(1500)
             secs=await pg.evaluate("[...document.querySelectorAll('main > section')].filter(s=>s.querySelector('.pin .beat')).map(s=>[s.id,s.querySelectorAll('.beat').length])")
+            if '--only' in sys.argv: secs=[x for x in secs if x[0] in sys.argv[sys.argv.index('--only')+1].split(',')]
             wi=0
             for sid,nb in secs:
                 for k in range(nb):

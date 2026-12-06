@@ -30,13 +30,14 @@ async def main():
         for w in WS:
             h=HS[w]; pg=await b.new_page(viewport=dict(width=w,height=h)); await pg.goto(URL); await pg.wait_for_timeout(1600)
             secs=await pg.evaluate("[...document.querySelectorAll('main > section')].filter(s=>s.querySelector('.pin .beat')).map(s=>[s.id,s.querySelectorAll('.beat').length])")
+            if '--only' in sys.argv: secs=[x for x in secs if x[0] in sys.argv[sys.argv.index('--only')+1].split(',')]
             per=collections.Counter(); fails=[]; worst=99
             for sid,nb in secs:
                 for k in range(nb):
                     await pg.evaluate(f"(()=>{{const s=document.getElementById('{sid}');scrollTo(0,s.offsetTop+(s.offsetHeight-innerHeight)*(({k}+0.5)/{nb}))}})()")
                     await pg.wait_for_timeout(1500)
                     runs=await pg.evaluate(RUNS,sid)
-                    await pg.add_style_tag(content='.beat *,.mfoot *,.pin::after{color:transparent!important;text-shadow:none!important}.pin::after{opacity:0!important}.pulse{opacity:0!important}.top{opacity:0!important}.rail{opacity:0!important}')
+                    await pg.add_style_tag(content='.beat *,.mfoot *,.pin::after{color:transparent!important;text-shadow:none!important;transition:none!important;border-color:transparent!important}.beat *::after,.beat *::before{color:transparent!important;border-color:transparent!important;background:transparent!important}.pin::after{opacity:0!important}.pulse{opacity:0!important}.top{opacity:0!important}.rail{opacity:0!important}')
                     im=Image.open(io.BytesIO(await pg.screenshot())).convert('RGB')
                     await pg.evaluate("[...document.querySelectorAll('style')].filter(s=>s.textContent.includes('color:transparent!important')).forEach(s=>s.remove())")
                     for r in runs:

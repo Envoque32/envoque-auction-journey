@@ -19,7 +19,7 @@ def norm(t):
 d=pymupdf.open('../aucF/src/auction.pdf')
 pc=collections.Counter()
 for pg in pages:
-    pc.update(norm(d[pg-1].get_text()))
+    pc.update(norm(re.sub(r'-[ \t]*\n','-',d[pg-1].get_text())))   # a word hyphenated across a printed line break (last-/minute) is one word
     for r in FX:
         if r['pdf']==pg:
             for w in norm(r['old']): pc[w]-=1

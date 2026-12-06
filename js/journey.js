@@ -73,7 +73,7 @@
     const beats = $$(".beat", sec), dots = $(".dots", sec), bg = $(".bgimg", sec);
     beats.forEach(() => dots.appendChild(document.createElement("i")));
     return { sec, beats, dotEls: $$("i", dots), bg, last: -1, trio: $$(".trio span", sec), trioLine: $$("#trio-line li", sec), lastTrio: -1,
-      trioBeat: beats.findIndex(b => $(".trio", b)), rail: $(".prail, .fbar, .htabs", sec), ticks: $$(".prail li, .fbar li, .htabs li", sec) };
+      trioBeat: beats.findIndex(b => $(".trio", b)), rail: $(".prail, .fbar, .htabs", sec), ticks: $$(".prail li, .fbar li, .htabs li", sec), flips: beats.map(b => $(".mbtn", b)), lastFlip: "" };
   });
   /* which beats show the photographic backdrop */
   const BG = { meaning: [1, 3], welcome: [1, 4] };
@@ -84,6 +84,10 @@
     welcome: ["pinkdeep", "wine", "rose", "wine2", "night", "pinkdeep"],
     different: ["wine2", "night", "rose", "wine"],
     expect: ["night", "wine2", "wine", "rose", "night"],
+    tools: ["wine2", "night", "wine", "wine2", "rose", "wine", "wine2", "night", "pinkdeep"],
+    myths: ["wine", "night", "wine2", "wine", "wine2", "night", "wine", "wine2", "night", "wine", "wine2", "night"],
+    power: ["wine", "night", "wine2", "wine", "wine2", "night", "wine", "wine2", "night", "wine", "wine2"],
+    types: ["wine2", "wine", "night", "wine2", "wine", "night", "wine2"],
     howtobuy: ["wine", "night", "wine2", "rose", "wine", "wine2", "night", "wine", "pinkdeep"],
     dealing: ["wine2", "wine", "night", "rose"],
     fundamentals: ["wine2", "night", "wine", "wine2", "rose", "wine", "wine2", "night"],
@@ -117,6 +121,14 @@
   $$(".deck").forEach(deck => { const btns = $$(".dbtn", deck);
     btns.forEach(btn => btn.addEventListener("click", () => btns.forEach(b => { const open = b === btn; b.setAttribute("aria-expanded", open); document.getElementById(b.getAttribute("aria-controls")).hidden = !open; }))); });
 
+  /* ---------- flip cards (myths): tap, Enter or Space flips a card ---------- */
+  function setFlip(btn, open) { btn.setAttribute("aria-expanded", open); document.getElementById(btn.getAttribute("aria-controls")).hidden = !open; }
+  $$(".mbtn").forEach(btn => btn.addEventListener("click", () => setFlip(btn, btn.getAttribute("aria-expanded") !== "true")));
+  /* ---------- checklist: tick the seven boxes, the ring fills. Nothing is stored or sent. ---------- */
+  $$(".beat.cl").forEach(cl => { const boxes = $$("input[type=checkbox]", cl), ring = $(".ring", cl), num = $(".ring b", cl);
+    const upd = () => { const k = boxes.filter(b => b.checked).length; ring.style.setProperty("--k", (k / boxes.length).toFixed(4)); num.textContent = k; cl.classList.toggle("is-full", k === boxes.length); cl.dataset.done = k; };
+    boxes.forEach(b => b.addEventListener("change", upd)); upd(); });
+
   /* ---------- scroll loop ---------- */
   let ticking = false;
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
@@ -143,6 +155,8 @@
           p.ticks.forEach((t, k) => { t.classList.toggle("is-here", k === st); t.classList.toggle("is-done", k < st); });
           p.rail.style.setProperty("--pm", clamp(st / (n2 - 1)).toFixed(4)); p.sec.dataset.stop = st >= 0 && st < n2 ? st + 1 : 0; }
       }
+      /* flip cards: passing the middle of a card's beat flips it (edge-triggered, so a tap still wins until the next crossing) */
+      { const fb = p.flips[i]; if (fb) { const half = (prog * n - i) >= .45, key = i + ":" + half; if (key !== p.lastFlip) { p.lastFlip = key; setFlip(fb, half); } } }
       if (p.trio.length && i === p.trioBeat) {
         const local = clamp((prog * n - i));
         const lit = Math.min(3, Math.floor(local * 3.6));
