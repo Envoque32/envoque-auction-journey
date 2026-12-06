@@ -1,0 +1,27 @@
+# The Auction Guide: the journey
+
+The Ènvoque Auction Guide as a full-width scrolling journey. Stage 2 of 2 (the print replica is a separate repo, envoque-auction-guide).
+
+Concept: your pulse is the scroll. Keep it steady, and by the hammer you are ready. A thin heartbeat line runs along the bottom of the page. Its BPM follows the chapter: quick in the intro, steadier through preparation, one spike at the hammer, slow at the keys. It is decoration only and is labelled "BPM, illustrative".
+
+Live: https://envoque32.github.io/envoque-auction-journey/
+
+Built in stages A to E, each verified and pushed before the next.
+
+* Stage A (this release): intro, The meaning, Welcome, Why we are different, What you can expect (printed pp1 to 7).
+* Stage B: Meet your auction journey, NSW auction process, Fundamentals, How to buy, Dealing with agents.
+* Stage C: Tools and tips, Myth busters, Power moves and checklist, Types of auctions.
+* Stage D: After the hammer falls, Emotional survival (Breathe), Jargon and lingo, Reserve and bids.
+* Stage E: Close, full regression, Drive backup.
+
+Every printed word is carried (docs/added-lines.md lists the only lines the journey adds). Printed typos and dashes are corrected on the web only, as logged in the replica repo. Fonts are the licensed Ènvoque WOFF2 files. Text is white or the lightest tint, never black.
+
+## Checks (tools/)
+
+* `copycheck.py` every printed word carried; declared added lines are removed first so they cannot mask a missing word.
+* `jaudit.py` every beat at nine widths, 1920 to 320: text inside the page pad, below the header, above the foot row.
+* `jintro.py` the intro at nine widths and under reduced motion.
+* `jcontrast.py` contrast measured on real pixels with text hidden, every beat, count above zero.
+* `jpulse.py` the pulse waveform maths, BPM per chapter, no overshoot, reduced motion, clear of the foot row.
+* `jtoys.py` the trio lights in print order with the matching definition; dots; chapter rail.
+* `ink.py`, `measure.py` heading widths measured from the font.
