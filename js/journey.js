@@ -109,7 +109,10 @@
     const n = jItems.length, idx = Math.min(n - 1, Math.floor(prog * n * .999));
     jItems.forEach((li, k) => { li.classList.toggle("is-on", k === idx); li.classList.toggle("is-done", k < idx); });
     const pin = $(".jpin", JS5), pr = pin.getBoundingClientRect(), li = jItems[idx], lr = li.getBoundingClientRect();
-    jLight.style.setProperty("--jtop", (lr.top - pr.top + 4) + "px");
+    /* the light sits in the gutter just left of the active numeral, centred on it. It was pinned to the page's left pad, which put it over the heading. */
+    const nr = $(".jn", li).getBoundingClientRect(), jr = $("#jpath").getBoundingClientRect();
+    jLight.style.setProperty("--jtop", (nr.top + nr.height / 2 - 8 - pr.top).toFixed(1) + "px");
+    jLight.style.setProperty("--jleft", (jr.left - pr.left - 30).toFixed(1) + "px");
     JS5.dataset.step = idx + 1;
     const dots = $$(".dots i", JS5); dots.forEach((d, k) => d.classList.toggle("is-on", k === idx));
   }

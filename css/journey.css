@@ -163,7 +163,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 .b-meet span:nth-child(2){color:var(--pink)}
 .jpath{position:relative;z-index:2;display:grid;gap:clamp(10px,2.6vh,28px);padding-left:clamp(44px,5.4vw,84px);counter-reset:j}
 /* the rail the light walks on: a hairline down the left of the numerals */
-.jpath::before{content:"";position:absolute;left:clamp(16px,2vw,32px);top:.6em;bottom:.6em;width:2px;background:rgba(255,255,255,.28)}
+/* no rail line: it ran straight through the numerals (Troy, 7 Dec 2026). The point of light alone marks the active step. */
 /* inactive steps stay at 0.84 opacity or higher: butter 8.5:1 and pink numeral 3.3:1 on wine2 (calculated; at the old 0.38 they measured 2.65 and 1.69 and FAILED). The active step is shown by the light, a rule, a larger numeral and full opacity, not by dimming the others into illegibility. */
 .jpath li{position:relative;display:block;opacity:.84;transition:opacity .6s var(--ease),transform .6s var(--ease);transform-origin:left center}
 .jpath li.is-on{opacity:1;transform:translateX(6px)}
@@ -175,7 +175,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 .jpath h3{font:600 var(--t-label)/1.35 var(--f-b);letter-spacing:.22em;text-transform:uppercase;color:var(--butter)}
 .jpath p{font-family:var(--f-e);font-weight:200;font-size:clamp(22px,2.7vw,46px);line-height:1.1;letter-spacing:-.02em;margin-top:.25em}
 /* the point of light: positioned by JS along the rail (custom property --jy, 0 to 1 of the path height) */
-.jlight{position:absolute;z-index:3;left:calc(var(--pad) + clamp(16px,2vw,32px) - 7px + var(--jx,0px));top:var(--jtop,0px);width:16px;height:16px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 6px rgba(248,223,124,.22),0 0 26px 6px rgba(248,223,124,.45);transition:top .5s var(--ease);pointer-events:none}
+.jlight{position:absolute;z-index:3;left:var(--jleft,-99px);top:var(--jtop,0px);width:16px;height:16px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 6px rgba(248,223,124,.22),0 0 26px 6px rgba(248,223,124,.45);transition:top .5s var(--ease);pointer-events:none}
 /* pro tip drawer (shared by every chapter that carries one) */
 .tipwrap{position:absolute;z-index:5;left:var(--pad);bottom:clamp(104px,15vh,140px);max-width:min(560px,calc(100vw - 2 * var(--pad)))}
 .tipbtn{appearance:none;background:transparent;border:1.5px solid var(--butter);color:var(--butter);font:600 var(--t-label)/1 var(--f-b);letter-spacing:.22em;text-transform:uppercase;padding:12px 18px;border-radius:99px;cursor:pointer;display:inline-flex;gap:10px;align-items:center;min-height:44px}
@@ -194,6 +194,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
   .jpath li.is-on{transform:none}
   .jpath p{font-size:clamp(18px,5.4vw,30px)}
   .jlight{display:none}
+}
+/* desktop: the light is the marker, so the per-step rule is phone-only (two markers side by side read as clutter) */
+@media (min-width:821px){
+  .jpath li::before{display:none}
 }
 
 /* ---------- 6 NSW AUCTION PROCESS: beats plus a ten-stop rail ---------- */

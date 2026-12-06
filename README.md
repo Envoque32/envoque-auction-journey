@@ -28,3 +28,4 @@ Every printed word is carried (docs/added-lines.md lists the only lines the jour
 * `jchap.py`, `jccontrast.py` layout and contrast for chapters that are not plain beats (the step path, tip drawers, buttons), with collisions between elements.
 * `jtoysB1.py` to `jtoysB4.py` Stage B interactive pieces: step path and tip drawer, ten-stop rail, readiness bar, move buttons and card deck, at desktop and phone widths.
 * `jtoysC.py` Stage C interactive pieces: nine myth cards, the power-moves bar, the checklist (ticks, ring, keyboard, nothing stored) and the six auction types.
+* `jdot.py` the journey chapter marker: the point of light touches no text, sits beside the active numeral, and no rail line runs through the numerals.
