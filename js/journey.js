@@ -73,7 +73,7 @@
     const beats = $$(".beat", sec), dots = $(".dots", sec), bg = $(".bgimg", sec);
     beats.forEach(() => dots.appendChild(document.createElement("i")));
     return { sec, beats, dotEls: $$("i", dots), bg, last: -1, trio: $$(".trio span", sec), trioLine: $$("#trio-line li", sec), lastTrio: -1,
-      trioBeat: beats.findIndex(b => $(".trio", b)) };
+      trioBeat: beats.findIndex(b => $(".trio", b)), rail: $(".prail, .fbar, .htabs", sec), ticks: $$(".prail li, .fbar li, .htabs li", sec) };
   });
   /* which beats show the photographic backdrop */
   const BG = { meaning: [1, 3], welcome: [1, 4] };
@@ -83,8 +83,39 @@
     meaning: ["pinkdeep", "wine2", "night", "wine", "rose", "wine2"],
     welcome: ["pinkdeep", "wine", "rose", "wine2", "night", "pinkdeep"],
     different: ["wine2", "night", "rose", "wine"],
-    expect: ["night", "wine2", "wine", "rose", "night"]
+    expect: ["night", "wine2", "wine", "rose", "night"],
+    howtobuy: ["wine", "night", "wine2", "rose", "wine", "wine2", "night", "wine", "pinkdeep"],
+    dealing: ["wine2", "wine", "night", "rose"],
+    fundamentals: ["wine2", "night", "wine", "wine2", "rose", "wine", "wine2", "night"],
+    process: ["wine", "wine2", "wine2", "wine2", "rose", "wine", "wine", "wine", "wine2", "wine2", "pinkdeep", "night"]
   };
+
+
+  /* ---------- pro tip drawers (every chapter that carries one) ---------- */
+  $$(".tipbtn").forEach(btn => {
+    const body = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.addEventListener("click", () => { const open = btn.getAttribute("aria-expanded") !== "true"; btn.setAttribute("aria-expanded", open); body.hidden = !open; });
+  });
+
+  $$(".dots", $("#journey")).forEach(d => { for (let k = 0; k < 5; k++) d.appendChild(document.createElement("i")); });
+  /* ---------- 5 journey path: five steps lit in turn, the point of light walks to the active step ---------- */
+  const JS5 = $("#journey"), jItems = $$("#jpath li"), jLight = $("#jlight");
+  const stepsOf = ul => $$("li", ul);
+  function updatePath(prog) {
+    const n = jItems.length, idx = Math.min(n - 1, Math.floor(prog * n * .999));
+    jItems.forEach((li, k) => { li.classList.toggle("is-on", k === idx); li.classList.toggle("is-done", k < idx); });
+    const pin = $(".jpin", JS5), pr = pin.getBoundingClientRect(), li = jItems[idx], lr = li.getBoundingClientRect();
+    jLight.style.setProperty("--jtop", (lr.top - pr.top + 4) + "px");
+    JS5.dataset.step = idx + 1;
+    const dots = $$(".dots i", JS5); dots.forEach((d, k) => d.classList.toggle("is-on", k === idx));
+  }
+
+  /* ---------- button strip: tapping a number scrolls to that beat (scroll position stays the single source of truth) ---------- */
+  $$(".htabs").forEach(strip => { const sec = strip.closest("section"), off = +strip.dataset.off || 1, n = $$(".beat", sec).length;
+    $$("button", strip).forEach((btn, k) => btn.addEventListener("click", () => scrollTo({ top: sec.offsetTop + (sec.offsetHeight - innerHeight) * ((k + off + .5) / n), behavior: reduce ? "auto" : "smooth" }))); });
+  /* ---------- card deck: one card open at a time ---------- */
+  $$(".deck").forEach(deck => { const btns = $$(".dbtn", deck);
+    btns.forEach(btn => btn.addEventListener("click", () => btns.forEach(b => { const open = b === btn; b.setAttribute("aria-expanded", open); document.getElementById(b.getAttribute("aria-controls")).hidden = !open; }))); });
 
   /* ---------- scroll loop ---------- */
   let ticking = false;
@@ -107,6 +138,10 @@
         p.dotEls.forEach((d, k) => d.classList.toggle("is-on", k === i));
         if (p.bg) p.bg.style.opacity = bgSet(p.sec.id).includes(i) ? 1 : 0;
         const g = (GROUND[p.sec.id] || [])[i]; if (g) $(".pin", p.sec).dataset.g = g;
+        /* a rail of stops (process): beat 0 is the title, beats 1..n are stops, anything after is past the last stop */
+        if (p.rail) { const n2 = p.ticks.length, st = i - (+p.rail.dataset.off || 1); p.rail.classList.toggle("is-show", st >= 0);
+          p.ticks.forEach((t, k) => { t.classList.toggle("is-here", k === st); t.classList.toggle("is-done", k < st); });
+          p.rail.style.setProperty("--pm", clamp(st / (n2 - 1)).toFixed(4)); p.sec.dataset.stop = st >= 0 && st < n2 ? st + 1 : 0; }
       }
       if (p.trio.length && i === p.trioBeat) {
         const local = clamp((prog * n - i));
@@ -119,6 +154,7 @@
       }
     });
 
+    { const r = JS5.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) updatePath(clamp(-r.top / (r.height - vh))); }
     let cur = 0;
     secs.forEach((s, k) => { const r = s.getBoundingClientRect(); if (r.top <= vh * .5) cur = k; });
     railA.forEach((a, k) => a.classList.toggle("is-on", k === cur));

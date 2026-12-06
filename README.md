@@ -8,8 +8,8 @@ Live: https://envoque32.github.io/envoque-auction-journey/
 
 Built in stages A to E, each verified and pushed before the next.
 
-* Stage A (this release): intro, The meaning, Welcome, Why we are different, What you can expect (printed pp1 to 7).
-* Stage B: Meet your auction journey, NSW auction process, Fundamentals, How to buy, Dealing with agents.
+* Stage A (live): intro, The meaning, Welcome, Why we are different, What you can expect (printed pp1 to 7).
+* Stage B (this release): Meet your auction journey (five steps), NSW auction process (ten-stop rail), Auction fundamentals (readiness bar), How to buy at auction (six move buttons), Dealing with agents, vendors, auctioneers (three cards), with pro tips 1 to 5 (printed pp8 to 15).
 * Stage C: Tools and tips, Myth busters, Power moves and checklist, Types of auctions.
 * Stage D: After the hammer falls, Emotional survival (Breathe), Jargon and lingo, Reserve and bids.
 * Stage E: Close, full regression, Drive backup.
@@ -25,3 +25,5 @@ Every printed word is carried (docs/added-lines.md lists the only lines the jour
 * `jpulse.py` the pulse waveform maths, BPM per chapter, no overshoot, reduced motion, clear of the foot row.
 * `jtoys.py` the trio lights in print order with the matching definition; dots; chapter rail.
 * `ink.py`, `measure.py` heading widths measured from the font.
+* `jchap.py`, `jccontrast.py` layout and contrast for chapters that are not plain beats (the step path, tip drawers, buttons), with collisions between elements.
+* `jtoysB1.py` to `jtoysB4.py` Stage B interactive pieces: step path and tip drawer, ten-stop rail, readiness bar, move buttons and card deck, at desktop and phone widths.

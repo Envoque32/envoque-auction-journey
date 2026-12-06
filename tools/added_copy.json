@@ -1,10 +1,80 @@
 {
- "intro_line": "Your pulse is the scroll. Keep it steady, and by the hammer you are ready.",
- "footer_01": "Chapter 01 · The meaning of Ènvoque",
- "footer_02": "Chapter 02 · Welcome to Ènvoque",
- "footer_03": "Chapter 03 · Why we’re different",
- "footer_04": "Chapter 04 · What you can expect",
- "title_art_word_meaning": "Ènvoque",
- "title_art_word_welcome": "Ènvoque",
- "cue_label": "Scroll"
+ "intro_line": {
+  "text": "Your pulse is the scroll. Keep it steady, and by the hammer you are ready.",
+  "sections": [
+   "intro"
+  ]
+ },
+ "footer_01": {
+  "text": "Chapter 01 · The meaning of Ènvoque",
+  "sections": [
+   "meaning"
+  ]
+ },
+ "footer_02": {
+  "text": "Chapter 02 · Welcome to Ènvoque",
+  "sections": [
+   "welcome"
+  ]
+ },
+ "footer_03": {
+  "text": "Chapter 03 · Why we’re different",
+  "sections": [
+   "different"
+  ]
+ },
+ "footer_04": {
+  "text": "Chapter 04 · What you can expect",
+  "sections": [
+   "expect"
+  ]
+ },
+ "title_art_word_meaning": {
+  "text": "Ènvoque",
+  "sections": [
+   "meaning"
+  ]
+ },
+ "title_art_word_welcome": {
+  "text": "Ènvoque",
+  "sections": [
+   "welcome"
+  ]
+ },
+ "cue_label": {
+  "text": "Scroll",
+  "sections": [
+   "intro"
+  ]
+ },
+ "footer_05": {
+  "text": "Chapter 05 · Meet your auction journey",
+  "sections": [
+   "journey"
+  ]
+ },
+ "footer_06": {
+  "text": "Chapter 06 · NSW auction process",
+  "sections": [
+   "process"
+  ]
+ },
+ "footer_07": {
+  "text": "Chapter 07 · Auction fundamentals",
+  "sections": [
+   "fundamentals"
+  ]
+ },
+ "footer_08": {
+  "text": "Chapter 08 · How to buy at auction",
+  "sections": [
+   "howtobuy"
+  ]
+ },
+ "footer_09": {
+  "text": "Chapter 09 · Dealing with agents, vendors, auctioneers",
+  "sections": [
+   "dealing"
+  ]
+ }
 }

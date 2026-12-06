@@ -10,7 +10,9 @@ URL=sys.argv[1]; SAB='--sabotage' in sys.argv
 pages=[int(x) for x in sys.argv[sys.argv.index('--pages')+1].split(',')]
 secs=sys.argv[sys.argv.index('--sections')+1].split(',')
 FX=json.load(open('../declared_fixes_all.json'))['auction']
-ADDED=json.load(open('qa/added_copy.json')) if __import__('os').path.exists('qa/added_copy.json') else {}
+ADDED_ALL=json.load(open('qa/added_copy.json')) if __import__('os').path.exists('qa/added_copy.json') else {}
+# only the declared lines that live in the sections being checked count (a declared word elsewhere must not hide or invent a difference here)
+ADDED={k:v['text'] for k,v in ADDED_ALL.items() if set(v['sections'])&set(secs)}
 def norm(t):
     t=t.replace('\u059a','\u2022').replace('’',"'").replace('‘',"'").replace('\u00a0',' ').replace('·',' ')
     return [w.strip('.,;:!?()“”"').lower() for w in re.findall(r"\S+",t) if re.sub(r'[\W_]','',w)]
