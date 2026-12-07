@@ -76,7 +76,7 @@
     const beats = $$(".beat", sec), dots = $(".dots", sec), bg = $(".bgimg", sec);
     beats.forEach(() => dots.appendChild(document.createElement("i")));
     return { sec, beats, dotEls: $$("i", dots), bg, last: -1, trio: $$(".trio span", sec), trioLine: $$("#trio-line li", sec), lastTrio: -1,
-      trioBeat: beats.findIndex(b => $(".trio", b)), rail: $(".prail, .fbar, .htabs", sec), ticks: $$(".prail li, .fbar li, .htabs li", sec), flips: beats.map(b => $(".mbtn", b)), lastFlip: "", ctrls: beats.map(b => $$("a[href], button, input", b)) };
+      trioBeat: beats.findIndex(b => $(".trio", b)), rail: $(".prail, .fbar, .htabs", sec), ticks: $$(".prail li, .fbar li, .htabs li", sec), flips: beats.map(b => $(".mbtn", b)), lastFlip: "", ctrls: beats.map(b => $$("a[href], button, input", b)), tabs: $$(".htabs button", sec), tabsOn: null };
   });
   /* which beats show the photographic backdrop */
   const BG = { meaning: [1, 3], welcome: [1, 4] };
@@ -204,6 +204,8 @@
 
     pinned.forEach(p => {
       const r = p.sec.getBoundingClientRect();
+      /* strip buttons (move numbers, auction-type icons) only take Tab focus while their chapter is the one on screen */
+      if (p.tabs.length) { const here = r.top < vh * .5 && r.bottom > vh * .5; if (here !== p.tabsOn) { p.tabsOn = here; p.tabs.forEach(b => here ? b.removeAttribute("tabindex") : b.setAttribute("tabindex", "-1")); } }
       if (!(r.top < vh && r.bottom > 0)) return;
       const prog = clamp(-r.top / (r.height - vh));
       const n = p.beats.length;

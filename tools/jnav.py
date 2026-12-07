@@ -114,7 +114,7 @@ async def main():
                 for _ in range(12):
                     await pg.keyboard.press('Tab'); await pg.wait_for_timeout(60)
                     v=await pg.evaluate("""()=>{const a=document.activeElement;if(!a||a===document.body)return null;let o=1,e=a;while(e&&e!==document.body){const cs=getComputedStyle(e);o*=parseFloat(cs.opacity);if(cs.visibility==='hidden')o=0;e=e.parentElement}const r=a.getBoundingClientRect();
-                      return {vis:o>0.2&&r.width>0&&r.bottom>0&&r.top<innerHeight,what:(a.className||a.tagName)+' '+(a.textContent||'').trim().slice(0,24)}}""")
+                      return {vis:o>0.2&&r.width>0&&r.bottom>0&&r.top<innerHeight,what:(a.className||a.tagName)+' '+(a.getAttribute('aria-label')||'')+' '+(a.textContent||'').trim().slice(0,24)+' in '+((a.closest('section')||{}).id||'')+' top '+Math.round(r.top)}}""")
                     if v:
                         seen+=1
                         if not v['vis']: hidden+=1; print('  focus on invisible',w,sid,v['what'])
