@@ -1,0 +1,195 @@
+{
+ "gen": [
+  [
+   "Contract of sale",
+   "The official paperwork that makes it real. No handshake deals here."
+  ],
+  [
+   "Cooling-off period",
+   "Your short escape window if you change your mind (but it’ll cost you 0.25% to be exact)."
+  ],
+  [
+   "Holding deposit",
+   "A small upfront payment to hold the property but don’t get cocky, it’s not locked in yet (yep, this is what you lose in your cooling-off champ)."
+  ],
+  [
+   "Deposit (total)",
+   "The big commitment (usually 10%) that says, “I’m serious.”"
+  ],
+  [
+   "Settlement",
+   "The day the money lands and you get the keys, and most likely the debt lol. Cue the champagne!"
+  ],
+  [
+   "Unconditional offer",
+   "No backsies. You’re all in."
+  ],
+  [
+   "Vendor",
+   "Fancy word for the seller."
+  ],
+  [
+   "Pest/building reports",
+   "The “what’s really going on” check, don’t skip it."
+  ],
+  [
+   "Valuation",
+   "The bank’s opinion on what the place is worth (hint: usually less than yours)."
+  ],
+  [
+   "Strata report",
+   "For apartments/townhouses, your peek into the building’s secrets."
+  ],
+  [
+   "Easement",
+   "Someone else’s legal right over part of your land (driveways, pipes, the unsexy stuff)."
+  ],
+  [
+   "Caveat",
+   "A legal “heads up” on the title, check it before you commit."
+  ],
+  [
+   "Conveyancer/solicitor",
+   "Your legal sidekick who keeps you out of trouble (careful though! They can go rogue on you, keep them on task and appropriate)."
+  ],
+  [
+   "Loan pre-approval",
+   "Your ticket to the big dance, be careful, you can still get denied entry last minute."
+  ],
+  [
+   "Stamp duty",
+   "The government’s cut, not optional, #sorrynotsorry."
+  ],
+  [
+   "Settlement period",
+   "The countdown between signing and key handover."
+  ],
+  [
+   "Pre-settlement inspection",
+   "Your last chance to make sure you’re getting what you paid for."
+  ],
+  [
+   "Sales advice",
+   "The agent’s official memo to the lawyers: it’s happening!"
+  ],
+  [
+   "Exchange of contracts",
+   "The real deal moment, you’re locked in, but still hold your ‘get out of jail card’ (but not free). This DOES NOT apply under auction conditions."
+  ],
+  [
+   "Title search",
+   "Double-checking who actually owns the place."
+  ],
+  [
+   "Encumbrance",
+   "Any legal baggage attached to the property."
+  ],
+  [
+   "Zoning",
+   "What you can (and can’t) do with the land."
+  ],
+  [
+   "Mortgage discharge",
+   "Paying out the seller’s old loan."
+  ],
+  [
+   "Special conditions",
+   "The fine print that can change everything. Read it!"
+  ],
+  [
+   "Gazumping",
+   "When the seller ditches you for a better offer before contracts exchange. Brutal, but legal."
+  ],
+  [
+   "Dutch auction",
+   "Not a Dutch oven, but just as unpleasant! An impromptu blind bidding war, bring your A-game."
+  ],
+  [
+   "Withdrawal / rescind",
+   "You’re dumping your owner. (It’s not me, it’s you!)"
+  ],
+  [
+   "Order on agent",
+   "The official docs telling the agent to hand over your keys, think of it as your keys release papers."
+  ],
+  [
+   "PEXA",
+   "The fancy electronic platform where settlement magic happens, no paper shuffling here."
+  ],
+  [
+   "66W certificate",
+   "Waives cooling-off, locks in deal."
+  ],
+  [
+   "Section 10 certificate",
+   "(Previously known as a 149 Certificate) The zoning cheat sheet that spells out exactly what you can (and can’t) do with the land, dream wisely, or risk designing a pool on top of a no-go zone."
+  ]
+ ],
+ "auc": [
+  [
+   "Reserve price",
+   "The seller’s secret ‘passcode’, crack it and you’ve officially entered the danger zone where every bid could seal the deal.",
+   "reserve"
+  ],
+  [
+   "Vendor bid",
+   "A legal nudge from the auctioneer to kick things off or stir momentum. It’s theatre, strategy, and totally fair game.",
+   "vendor"
+  ],
+  [
+   "Passed in",
+   "The bidding didn’t reach reserve, so the auction ends without a sale, but backstage deals start heating up the second the crowd clears.",
+   "passed"
+  ],
+  [
+   "On the market",
+   "That magic moment when the reserve’s smashed and the top bid takes it, gloves off, every number counts.",
+   "market"
+  ],
+  [
+   "Bidding increments",
+   "Set jumps between bids that control the auction tempo: move smart, strike fast, and don’t fumble the rhythm.",
+   "inc"
+  ],
+  [
+   "Registered bidder",
+   "The only players allowed to bid, if your name’s not on the list, you’re denied entry.",
+   ""
+  ],
+  [
+   "Hammer falls",
+   "The gavel slams, the crowd exhales, and you just won… or lost, it’s contracts on the table and no turning back.",
+   "hammer"
+  ],
+  [
+   "Gavel",
+   "The auctioneer’s mic drop: one swing, one sound, and your future changes forever.",
+   ""
+  ],
+  [
+   "Bidding platform",
+   "Openn Negotiation, Realtair, Real Time Agent, Gavl; Online auction platforms where deals go digital: less yelling, more clicking, but the pressure’s still real.",
+   ""
+  ]
+ ],
+ "letters": [
+  "b",
+  "c",
+  "d",
+  "e",
+  "g",
+  "h",
+  "l",
+  "m",
+  "o",
+  "p",
+  "r",
+  "s",
+  "t",
+  "u",
+  "v",
+  "w",
+  "z",
+  "#"
+ ]
+}

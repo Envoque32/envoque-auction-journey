@@ -10,8 +10,8 @@ Built in stages A to E, each verified and pushed before the next.
 
 * Stage A (live): intro, The meaning, Welcome, Why we are different, What you can expect (printed pp1 to 7).
 * Stage B (live): Meet your auction journey (five steps), NSW auction process (ten-stop rail), Auction fundamentals (readiness bar), How to buy at auction (six move buttons), Dealing with agents, vendors, auctioneers (three cards), with pro tips 1 to 5 (printed pp8 to 15).
-* Stage C (this release): Tools and tips for auction buyers, Buyer myth busters (nine flip cards), Buyer power moves with the tickable Auction-day checklist, Types of auctions (six types, each with its pro tip), with pro tip 6 (printed pp16 to 23).
-* Stage D: After the hammer falls, Emotional survival (Breathe), Jargon and lingo, Reserve and bids.
+* Stage C (live): Tools and tips for auction buyers, Buyer myth busters (nine flip cards), Buyer power moves with the tickable Auction-day checklist, Types of auctions (six types, each with its pro tip), with pro tip 6 (printed pp16 to 23).
+* Stage D (this release): After the hammer falls (the hammer moment), Emotional survival tips (the Breathe ring), Jargon and lingo (a lookup of the forty printed terms with search and first-letter filter, and a bid ladder lit by six auction terms), with pro tips for each (printed pp24 to 31).
 * Stage E: Close, full regression, Drive backup.
 
 Every printed word is carried (docs/added-lines.md lists the only lines the journey adds). Printed typos and dashes are corrected on the web only, as logged in the replica repo. Fonts are the licensed Ènvoque WOFF2 files. Text is white or the lightest tint, never black.
@@ -29,3 +29,4 @@ Every printed word is carried (docs/added-lines.md lists the only lines the jour
 * `jtoysB1.py` to `jtoysB4.py` Stage B interactive pieces: step path and tip drawer, ten-stop rail, readiness bar, move buttons and card deck, at desktop and phone widths.
 * `jtoysC.py` Stage C interactive pieces: nine myth cards, the power-moves bar, the checklist (ticks, ring, keyboard, nothing stored) and the six auction types.
 * `jdot.py` the journey chapter marker: the point of light touches no text, sits beside the active numeral, and no rail line runs through the numerals.
+* `jtoysD.py` Stage D interactive pieces: the hammer (fires once, from above only, never under reduced motion), the Breathe ring (phases, pulse easing, keyboard, ring geometry at eight widths), the lookup (search and letters against the printed term data) and the bid ladder; lookup layout at five widths.
