@@ -26,6 +26,7 @@ The journey carries every printed word of the book (checked by `tools/copycheck.
 | footer 16 | Chapter 16 · Jargon and lingo | Chapter footer label (navigation). |
 | lingo letters | All B C D E G H L M O P R S T U V W Z | First-letter filter buttons in the Jargon lookup. |
 | lingo none | No term matches | Shown when a search or letter matches no term. |
+| footer 17 | Chapter 17 · Close | Chapter footer label (navigation). |
 
 Also journey furniture, not printed: the search box placeholder "Search a term" and the count beside it (for example "7 / 40") in the Jargon lookup, the "#" filter button for the term that starts with a number, and the word "Illustrative" under the bid ladder. The bid ladder is a drawing with no numbers; six printed auction terms light their part of it.
 
@@ -40,3 +41,7 @@ Breathe (Emotional survival tips) is off by default. Its button is the printed h
 The hammer (After the hammer falls) is one brief flash and settle as the chapter lands, with no sound. It does not run under reduced motion.
 
 The pulse line and its BPM readout are decoration (aria-hidden) and are labelled "BPM, illustrative". The BPM figures are an interpretation of the book's emotional arc, not a medical claim.
+
+The printed contents page (page 2) is carried as the Contents menu in the header: the word "Contents" and the sixteen printed entries, in print order, each a link to its chapter. The printed page numbers are not carried, because a web page has no pages; the entries are numbered 01 to 16 instead. "Auction Day Checklist" opens the checklist inside Buyer power moves, and "Jargon & Lingo: Auction Specific" opens the nine auction terms inside the lookup. The header button repeats the word "Contents"; the close control is a cross with the screen-reader name "Close contents".
+
+The closing chapter carries the printed web address as a link to https://envoqueproperty.com.au.

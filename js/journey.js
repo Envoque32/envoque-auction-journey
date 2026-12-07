@@ -76,7 +76,7 @@
     const beats = $$(".beat", sec), dots = $(".dots", sec), bg = $(".bgimg", sec);
     beats.forEach(() => dots.appendChild(document.createElement("i")));
     return { sec, beats, dotEls: $$("i", dots), bg, last: -1, trio: $$(".trio span", sec), trioLine: $$("#trio-line li", sec), lastTrio: -1,
-      trioBeat: beats.findIndex(b => $(".trio", b)), rail: $(".prail, .fbar, .htabs", sec), ticks: $$(".prail li, .fbar li, .htabs li", sec), flips: beats.map(b => $(".mbtn", b)), lastFlip: "" };
+      trioBeat: beats.findIndex(b => $(".trio", b)), rail: $(".prail, .fbar, .htabs", sec), ticks: $$(".prail li, .fbar li, .htabs li", sec), flips: beats.map(b => $(".mbtn", b)), lastFlip: "", ctrls: beats.map(b => $$("a[href], button, input", b)) };
   });
   /* which beats show the photographic backdrop */
   const BG = { meaning: [1, 3], welcome: [1, 4] };
@@ -94,6 +94,7 @@
     aftermath: ["night", "wine2", "wine", "wine2", "rose", "wine", "pinkdeep"],
     survival: ["wine", "night", "wine2", "night", "wine2", "wine", "wine2", "night"],
     jargon: ["wine2", "night"],
+    close: ["pinkdeep", "night"],
     howtobuy: ["wine", "night", "wine2", "rose", "wine", "wine2", "night", "wine", "pinkdeep"],
     dealing: ["wine2", "wine", "night", "rose"],
     fundamentals: ["wine2", "night", "wine", "wine2", "rose", "wine", "wine2", "night"],
@@ -169,7 +170,28 @@
     const lad = $(".ladder", LG), lb = $$(".lt dt button", auc);
     lb.forEach(b => b.addEventListener("click", () => { const was = b.getAttribute("aria-pressed") === "true"; lb.forEach(x => x.setAttribute("aria-pressed", x === b && !was)); lad.dataset.lit = was ? "" : b.dataset.lit; }));
     const size = () => LG.style.setProperty("--lbh", bar.offsetHeight + "px"); size(); addEventListener("resize", size);
+    window.__lingoReset = () => { q.value = ""; letter = ""; apply(); };
     apply(); }
+
+  pinned.forEach(p => p.ctrls.forEach(cs => cs.forEach(c => c.setAttribute("tabindex", "-1"))));
+  /* ---------- contents: the printed contents page as a menu. Esc or the cross closes it; Tab stays inside while it is open. ---------- */
+  const CP = $("#contents"), cBtn = $(".cbtn");
+  if (CP) { const links = $$("a", CP), cx = $(".cx", CP);
+    const setC = open => { CP.hidden = !open; cBtn.setAttribute("aria-expanded", open); document.documentElement.style.overflow = open ? "hidden" : "";
+      if (open) { CP.scrollTop = 0; links[0].focus(); } else cBtn.focus(); };
+    cBtn.addEventListener("click", () => setC(CP.hidden));
+    cx.addEventListener("click", () => setC(false));
+    addEventListener("keydown", e => { if (CP.hidden) return;
+      if (e.key === "Escape") setC(false);
+      else if (e.key === "Tab") { const f = [...links, cx], k = f.indexOf(document.activeElement);
+        if (e.shiftKey && k <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (k < 0 || k === f.length - 1)) { e.preventDefault(); f[0].focus(); } } });
+    links.forEach(a => a.addEventListener("click", e => { e.preventDefault(); setC(false);
+      const id = a.getAttribute("href").slice(1), t = document.getElementById(id); let y;
+      if (a.dataset.reset && window.__lingoReset) window.__lingoReset();
+      if (a.dataset.beat) y = t.offsetTop + (t.offsetHeight - innerHeight) * ((+a.dataset.beat + .5) / $$(".beat", t).length);
+      else if (t.matches("main > section")) y = t.offsetTop;
+      else { const bar = $(".lbar"); y = t.getBoundingClientRect().top + scrollY - (50 + (bar ? bar.offsetHeight : 0) + 18); }
+      scrollTo(0, Math.round(y)); history.replaceState(null, "", "#" + id); t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); })); }
 
   /* ---------- scroll loop ---------- */
   let ticking = false;
@@ -189,6 +211,8 @@
       if (i !== p.last) {
         p.last = i;
         p.beats.forEach((b, k) => b.classList.toggle("is-on", k === i));
+        /* controls in a beat that is not on screen leave the Tab order (their text stays readable to assistive tech) */
+        p.ctrls.forEach((cs, k) => cs.forEach(c => k === i ? c.removeAttribute("tabindex") : c.setAttribute("tabindex", "-1")));
         p.dotEls.forEach((d, k) => d.classList.toggle("is-on", k === i));
         if (p.bg) p.bg.style.opacity = bgSet(p.sec.id).includes(i) ? 1 : 0;
         const g = (GROUND[p.sec.id] || [])[i]; if (g) $(".pin", p.sec).dataset.g = g;
